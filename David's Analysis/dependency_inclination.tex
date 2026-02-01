@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+
+\parindent=0cm
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\OO}{\mathcal{O}}
+
+\title{Dependency of the maximum number of slots with the inclination in the shell}
+\author{Arnas, D.}
+
+\begin{document}
+
+\maketitle
+
+\section{Definition of the problem}
+
+Given a shell of circular orbits at a given altitude, we are interested in finding which is the evolution of the maximum number of slots that we can define as a function of the inclination of the orbits for that shell. To that end, we fix the minimum distance between satellites expressed in the form of an angle. That way, it will be possible to extrapolate these results to other altitudes. All solutions are generated using the 2D Lattice Flower Constellations.
+
+
+\section{1 degree of minimum separation}
+
+Figure~\ref{fig:inc1} shows the results for maximum number of satellites, with a minimum distance of 1 degree, as a function of the inclination of the orbits. Only inclinations in the range $i\in[0^o,90^o]$ have been assessed since retrograde constellations will provide the symmetric solution to the ones presented in here. As it can be seen, the inclination greatly influences the number of satellites than can be located, in this particular case, with 1 degree of minimum separation. In this regard, it is important to note that the maximum number of satellites per shell is provided for each given inclination. This means that other inclinations can provide a larger number of satellites in the shell.
+
+Overall, and from the results presented in Figure~\ref{fig:inc1}, the best inclinations seem to be located in the regions around $42^o$, $46^o$, and $61^o$ for a minimum separation of 1 degree between satellites, or more in general, in the range $i\in[40^o,65^o]$. Moreover, one interesting thing to mention is the distribution that we are observing. From $i=0^o$ to near $i=30^o$ we can see that the maximum number of satellites does not vary too much with respect to the mean tendency of the evolution. After $i=30^o$ however, the maximum number of satellites tend to vary greatly depending on the particular values of the inclination of the orbits. For the moment, we were not able to determine the real reason for that behavior, but, one possible reason could be the relation with the maximum inclination that allows to generate a relative trajectory without self-intersections.
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.88\textwidth]{inc_rel_1}}
+	\caption{Maximum number of satellites, with a minimum distance of 1 degree, as a function of the inclination.}
+	\label{fig:inc1}
+\end{figure} 
+
+ 
+\section{1.5 degree of minimum separation}
+
+Figure~\ref{fig:inc15} contains the maximum number of satellites that can be located in a given shell with a minimum distance between them of 1.5 degrees as a function of the inclination. As it can be seen, we have obtained a similar behavior. Note that although the particular regions in inclination where the number of satellites is maximized have changed, the range $i\in[40^o,65^o]$ still contains the best solutions.
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.88\textwidth]{inc_rel_15}}
+	\caption{Maximum number of satellites, with a minimum distance of 1.5 degrees, as a function of the inclination.}
+	\label{fig:inc15}
+\end{figure} 
+
+
+
+\end{document}
+

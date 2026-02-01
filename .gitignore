@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Build artifacts
+*.o
+*.exe
+*.obj
+*.out
+
+# Editor / IDE
+*.swp
+*.swo
+*~
+
+# LaTeX auxiliary
+*.aux
+*.log
+*.synctex.gz
+*.nav
+*.out
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+
+# Optional: uncomment to ignore large zip/csv if you prefer not to track them
+# *.zip
+# *.csv

@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+
+\parindent=0cm
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\OO}{\mathcal{O}}
+
+\title{On the limits of sun-synchronous shells of satellites}
+\author{Arnas, D.}
+
+\begin{document}
+
+\maketitle
+
+\section{Definition of the problem}
+
+The problem proposed is based on the obtaining the maximum number of satellites that can be distributed in a single shell of the constellation using just circular orbits at a given altitude. To that end, we will study how the definition of a minimum orbital control will influence this design, in particular, we are interested to determine the limits, regarding number of satellites, that the proposed methodology presents. In addition, this study focuses on sun-synchronous orbits, since these are a set of orbits very popular for space missions in LEO. This means that all the satellites in constellation will have the same semi-major axis ($a$), eccentricity ($e=0$), argument of perigee ($\omega=0$), and inclination ($i$), being the right ascension of the ascending node ($\Omega$) and the mean anomaly ($M$) the only orbital parameters that will vary depending on the satellite selected from the constellation.
+
+Let $N_p$ be the number of orbital revolutions until the ground-track of a satellite is repeated, and let $N_d$ be the number of days until the ground-track of the same satellite is repeated. Then, there exists a relation between these parameters and the period of the orbits $T$, and the period of an Earth complete rotation $T_d$, in particular:
+\begin{equation}\label{Tc}
+T_c = N_dT_d = N_pT.
+\end{equation}
+That way, once $N_d$ and $N_p$ are fixed, the semi-major axis of the orbit can be defined, and with it, the sun-synchronous inclination for that particular altitude. We are now interested to relate a control box strategy, usually being related to the relative movement of the ground-track, with a minimum distance between satellites. Let $d_{DB}$ be the distance that the ground-track can vary inside the control strategy, that is, its dead-band. This deviation is the result of the effect of orbital perturbations, especially the atmospheric drag. The objective now is to relate $d_{DB}$ with a size of the control box in the along-track direction of the orbits. 
+
+As a first approximation, the dead-band $d_{DB}$ can be related with a phasing with respect to the movement of the Earth, which is the one that produces the movement of the ground-track. In addition, this phasing can be related through Equation~\eqref{Tc} to obtain the maximum along-track variation allowed inside the control box, and finally, this result can be related with the angular size of the control box. To be more precise:
+\begin{equation}
+\alpha_{m} = \displaystyle\frac{d_{DB}}{R_{\oplus}}\frac{T_d}{2\pi}\frac{2\pi N_p}{T_dN_d} = \frac{d_{DB}}{R_{\oplus}}\frac{N_p}{N_d};
+\end{equation}
+being $\alpha_{m}$ the minimum angular distance between any two satellites of the constellation at any time, and $R_{\oplus}$ the radius of the Earth at the Equator. 
+
+With the conditions mentioned in the previous lines, we show a case example for its use as a reference for future studies. In that regard, we focus on a single altitude, and completely uniform distributions, that is, constellation distributions that can be generated using a 2D Lattice Flower Constellation. It is important to note that, in general, these results cannot be extrapolated to other altitudes. Nevertheless, they can provide a general idea of the behavior that we should expect in these systems. 
+
+
+\section{Sun-synchronous shell $N_d = 16$, $N_p = 233$}
+
+We choose the altitude defined by $N_d = 16$ and $N_p = 233$ for several reasons. First, it is an altitude relatively popular among Earth observation missions. For instance, missions such as Landsat 7, OCO-2, CloudSat, or A-train use this altitude as the reference for their orbits. Second, it has an altitude of 700 km, which will be useful for comparison purposes with previous results. Using these orbital parameters, the resultant orbit has a semi-major axis of $7077.722$ km and an inclination of $98.186^o$ that will be common for all the satellites considered.
+
+Figures~\ref{fig:band}, and~\ref{fig:ang} show the maximum number of satellites that can be located in this kind of distribution as a function of the dead-band size, and the minimum angular distance between satellites respectively. As it can be seen, the number of satellites decreases rapidly with the size of the control box defined. For instance, for one degree of dead-band control (which is considered a precise control), it is possible to locate $13877$ satellites, while with a dead-band of $10$ km (which is considered a fairly generous control), the maximum number of satellites is $898$. As a reference, an Earth observation satellite such as Landsat 7 has a dead-band of $3$ km. Note also that for this study, we fixed the inclination to be sun-synchronous, and thus, the inclination of the orbits is high, which from the experiments performed previously, leads to a low number of satellites when compared to constellations defined with inclinations ranging from $35^o$ to $65^o$. For example, using again a dead-band of $10$ km but with an inclination of $45^o$, we are able to locate $1216$ satellites, nearly a $50\%$ more than the sun-synchronous case for the same conditions.
+
+Finally, by observing Figure~\ref{fig:ang} we can see that the relation between minimum angular distance (and so the dead-band size) and number of satellites seems linear when expressing it in logarithmic scale. Therefore, it is reasonable to expect the maximum number of satellites to scale, in order of magnitude, with a function of the form $y = Ax^{-B}$. This result seems also to be coherent with a uniform distribution of the area of a sphere between $N_{sat}$ points if we consider if $\alpha_m\ll 1$:
+\begin{equation}
+N_{sat} \sim \displaystyle\frac{4\pi R_{\oplus}^2}{2\pi R_{\oplus}^2(1-\cos(\frac{\alpha_{m}}{2}))} \sim \frac{16}{\alpha_{m}^2 + o(\alpha^3)} \sim \frac{16}{\alpha_{m}^2}.
+\end{equation}
+Thus, we can conclude that the maximum number of satellites depend heavily on the size of the control box and the inclination, being more relevant the effect of the size of the control box.
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.75\textwidth]{deadband}}
+	\caption{Maximum number of satellites as a function of the dead-band size.}
+	\label{fig:band}
+\end{figure} 
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.75\textwidth]{ang_ln}}
+	\caption{Maximum number of satellites as a function of the minimum angular distance between satellites (log scale).}
+	\label{fig:ang}
+\end{figure} 
+
+
+
+\end{document}
+

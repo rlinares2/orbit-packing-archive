@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+
+\parindent=0cm
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\OO}{\mathcal{O}}
+
+\title{A first evaluation of feasibility in slot strategies}
+\author{Arnas, D.}
+
+\begin{document}
+
+\maketitle
+
+\section{The problem of using different inclinations}
+
+Imagine that we perform a distribution using circular orbits ranging from semi-major axis $a = 7000$ km to $a = 10000$ km, and with any kind of inclination ($i$). With this kind of distribution, each orbit will drift at a different rate. Since we are interested in configurations where the relative distribution of orbits is maintained over time, we would be interested in maintaining the initial angles between orbital planes, that is, to maintain the relative right ascension of the ascending nodes of the orbits. However, if we perform a computation of the secular drift of the right ascension of the ascending node for this family of orbits, we would obtain the values shown in Figure~\ref{fig:dr}. As it can be seen, we should expect a difference of $\Delta\dot{\Omega}_{sec} \sim 10^{-5}$. Therefore, if we leave 1 deg of plane relative variation, that will require performing a orbital maneuver each $t\sim 10^3$ seconds, or in other words, in the order of magnitude of the hour. This is not feasible in regards of a control strategy carried out by a control center.
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.95\textwidth]{dr}}
+	\caption{Secular drift of the right ascension of the ascending node as a function of the semi-major axis $a$ and the inclination $i$.}
+	\label{fig:dr}
+\end{figure} 
+
+In addition, we can compute the amount of fuel required to perform such maneuvers. Again, we suppose a change in the orbital plane of 1 degree for a circular orbit. If we study this condition for every altitude ranging from $a = 7000$ km to $a = 10000$ km, we obtain the results presented in Figure~\ref{fig:dv_1}. As it can be seen, we should expect orbital maneuvers of a size around 100 m/s, which are much costly than the one expected for the in-orbit maneuvers.
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = \textwidth]{dv_1}}
+	\caption{Dv required, as a function of the semi-major axis, in each maneuver to correct in 1 degree the orbital plane.}
+	\label{fig:dv_1}
+\end{figure} 
+
+For these reasons, performing satellite constellation design freely at different inclinations should be avoided. A possible alternative could be to perform the distribution along the iso-surfaces seen in Figure~\ref{fig:dr}. That way all the orbits would drift at the same speed. However this is a very limiting design, at each altitude we only have one inclination that fulfills this relation mathematically.
+
+
+\section{Common inclination in each shell}
+
+Instead we propose the following idea: define a set of shells at different altitudes, each one containing only satellites at a given inclination. That way, the problem of control of the constellation structure will be avoided completely. However, we introduce now the problem of how to define the sufficient number of shells in such a way that there is no collision risk for the satellites of the constellation at the same time that we can provide enough flexibility to choose both altitude and inclination for the orbits. In order to do that, we should study the variation in the semi-major axis that a satellite in LEO orbit experiences. For instance, for a satellite at 700 km of altitude, we should expect to have orbital maneuvers to compensate the atmospheric drag as seen in Figures~\ref{fig:da}, and~\ref{fig:tm}. This means that we should expect a maximum secular variation in the semi-major axis of the orbit of around 200 meters. Therefore, at a first glance, it seems feasible to locate shells very close in altitude.
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.95\textwidth]{dal7}}
+	\caption{Size of the maneuvers for a typical Earth observation satellite (Landsat 7). A complete 11 year solar cycle has been considered, with the evaluation of the cases of maximum, mean and minimum solar activity for each day.}
+	\label{fig:da}
+\end{figure} 
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.95\textwidth]{tml7}}
+	\caption{Time between maneuvers for a typical Earth observation satellite (Landsat 7). A complete 11 year solar cycle has been considered, with the evaluation of the cases of maximum, mean and minimum solar activity for each day.}
+	\label{fig:tm}
+\end{figure} 
+
+In addition, we should study the osculating variation of the semi-major axis and eccentricity under the $J_2$ perturbation to check how these orbital parameters vary over time, since they can affect the distances between satellites. For instance, using the same satellite as before (700 km altitude and circular orbit), we can obtain the variation in the semi-major axis and in the eccentricity vector as seen in Figures~\ref{fig:avar}, and~\ref{fig:evar}. As it can be seen, we should expect a variation of around 20 km in altitude. This could be regarded as a bad result for the design that we want to propose, however, this is far from true. In fact, all orbits, no matter the altitude selected will have a similar behavior, that is, when satellites are over the Earth equator, they are farther from the Earth, while when they are over the poles, they are closer to the Earth. This effect happens due to the conservation of energy if only the $J_2$ perturbation is considered. Therefore, the only aspect that we should study is the difference in the variation between two consecutive layers over the whole orbit.
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.78\textwidth]{a_variation}}
+	\caption{Variation in one complete orbit of the semi-major axis of a circular orbit at 700 km of altitude.}
+	\label{fig:avar}
+\end{figure} 
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = 0.78\textwidth]{e_variation}}
+	\caption{Variation in one complete orbit of the eccentricity vector of a circular orbit at 700 km of altitude.}
+	\label{fig:evar}
+\end{figure} 
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = \textwidth]{a_s3}}
+	\caption{Variation in one complete orbit of the semi-major axis of a frozen near circular orbit at 800 km of altitude.}
+	\label{fig:avars3}
+\end{figure} 
+
+\begin{figure}[!h]
+	\centering
+	{\includegraphics[width = \textwidth]{e_s3}}
+	\caption{Variation in one complete orbit of the eccentricity vector of a frozen near circular orbit at 800 km of altitude.}
+	\label{fig:evars3}
+\end{figure}
+
+For instance, Figures~\ref{fig:avars3}, and~\ref{fig:evars3} shows the evolution of the semi-major axis and the eccentricity vector of a frozen near circular orbit at 800 km of altitude. As it can be seen, the semi-major axis varies around 20 km, more or less the same quantity as in the case for 700 km of altitude. Moreover, this variation follows a similar dynamic as in the previous case. Therefore, the primary effect to be considered in the shell separation in altitude should be the variation in semi-major axis due to the effect of the atmospheric drag combined with the relative altitude between the shells at each latitude.  
+
+\section{Proposal of design}
+
+The idea of the proposed design is the following. First, we define a minimum control strategy that all satellites of the constellation should fulfill, that is, we need to define a general dead-band for the constellation. Second, this dead-band will determine the size of the slots, including their along-track, cross-track and altitude directions. The size in altitude determines the number of shells that we can locate in a given range of altitudes. The size of the slot in along-track determines the maximum number of satellites that can be located in a given relative trajectory. Finally, the possible conjunctions in a given shell will be affected by both the along-track and cross-track sizes of the slots defined.
+
+Thus, a possible path to follow in this direction could be the one presented in the lines below:
+\begin{itemize}
+	\item Perform an in depth search of LEO satellites that are already flying or that are being studied for future missions, and obtain their orbital parameters and dead-bands of control. This will provide us with a database with a wide range of requirements for LEO orbits.
+	\item From the information obtained in the previous point, define the most general dead-band that could be fulfilled by the majority of the missions considered.
+	\item For each altitude, solve the problem of defining size of slots under the considerations seen previously. This requires to perform a mission analysis study for each altitude, taking into account a wide range of possible satellite geometries (especially ballistic coefficients).
+	\item With the size of the slot in the along-tack direction, we set the maximum number of satellites that can be arranged in a single space-track.
+	\item We check if using this maximum, we are able to assure the condition of minimum distance between slots. If that condition cannot be fulfilled, we reduce the number of slots in the space-track.
+	\item We continue this scheme until all conditions are met for that altitude. Then we continue with the following altitudes.
+	\item For the satellite distribution we use the space-track formulation since it is computationally more effective than the original 2D Lattice Flower Constellations.
+\end{itemize}
+
+
+\end{document}
+

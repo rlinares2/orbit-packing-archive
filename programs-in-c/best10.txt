@@ -1,0 +1,12 @@
+Best 10 constellations (incl_des = pi/Ni)
+
+FC[Ni=3, No=19, Nso=20, Nio=1, Niso=0, Noso=18] --> Nsat=1140, ang_dist=0.022035
+FC[Ni=3, No=19, Nso=20, Nio=2, Niso=0, Noso=18] --> Nsat=1140, ang_dist=0.022035
+FC[Ni=3, No=15, Nso=24, Nio=1, Niso=1, Noso=6] --> Nsat=1080, ang_dist=0.020627
+FC[Ni=3, No=15, Nso=24, Nio=2, Niso=2, Noso=6] --> Nsat=1080, ang_dist=0.020627
+FC[Ni=3, No=15, Nso=22, Nio=1, Niso=1, Noso=8] --> Nsat=990, ang_dist=0.018499
+FC[Ni=3, No=15, Nso=22, Nio=2, Niso=2, Noso=8] --> Nsat=990, ang_dist=0.018499
+FC[Ni=5, No=15, Nso=12, Nio=2, Niso=2, Noso=13] --> Nsat=900, ang_dist=0.019678
+FC[Ni=5, No=15, Nso=12, Nio=3, Niso=3, Noso=13] --> Nsat=900, ang_dist=0.019678
+FC[Ni=3, No=13, Nso=23, Nio=1, Niso=1, Noso=3] --> Nsat=897, ang_dist=0.026428
+FC[Ni=3, No=13, Nso=23, Nio=2, Niso=2, Noso=3] --> Nsat=897, ang_dist=0.026428

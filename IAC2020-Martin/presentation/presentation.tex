@@ -1,0 +1,264 @@
+\documentclass[landscape,12pt]{beamer}
+
+\usetheme{Warsaw}
+
+\usepackage{amsmath,amssymb}
+%\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\author{Martín Avendaño\inst{1}, David Arnas\inst{2}, Richard Linares\inst{2}, Miles Lifson\inst{2}}
+\institute{\inst{1} Centro Universitario de la Defensa, Zaragoza, Spain \and \inst{2} Massachusetts Institute of Technology, USA}
+\title{Efficient search of flower constellations: results \& discussion}
+\date{IAC 2020 ``The Cyberspace Edition''\\ 12/oct/2020 -- 14/oct/2020}
+
+\setbeamertemplate{navigation symbols}{}
+
+% IAC-20,C1,5,3,x58318
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}
+  \frametitle{References}    
+  \begin{thebibliography}{9}
+  \setbeamertemplate{bibliography item}[text]
+  \bibitem{ESFC}
+    M.Avendaño, D.Arnas, R.Linares, M.Lifson
+    \newblock Efficient search of optimal flower constellations.
+    \newblock {\em Preprint available at https://arxiv.org/pdf/2003.11970.pdf}
+  \bibitem{LFC}
+    M.Avendaño, J.Davis, D.Mortari
+    \newblock 2D lattice theory of flower constellations.
+    \newblock {\em Celestial Mechanics and Dynamical Astronomy 116(4), pp.~325--337 (2013).}
+  \end{thebibliography}
+\end{frame}
+
+\begin{frame}
+\frametitle{The ``satellite capacity'' problem in LEO}
+\begin{block}{Question \#1}
+  How many satellites can be placed in orbits between 650\,km and
+  2000\,km of altitude in such a way that:
+  \begin{itemize}
+     \item the satellites always stay at a minimum given distance
+           from each other, and
+     \item the cost of station-keeping manouvers is kept below a
+           given maximum?
+  \end{itemize}   
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{Simplification of question \#1}
+\begin{columns}
+  \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \item No perturbations.
+        \item Circular orbits.
+        \item No station-keeping.
+        \item Flower constellations.
+      \end{itemize}
+   \end{column}
+   \begin{column}{0.6\textwidth}
+      \includegraphics[width=\textwidth]{fig1.eps}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{Minimum angular distance}
+\begin{block}{Question \#2}
+What is the minimum distance between two satellites moving in
+circular orbits of radius $a$ during a whole orbital period?
+\end{block}
+\[
+  d=dist(a, incl_1, raan_1, M_1, incl_2, raan_2, M_2)
+\]
+\begin{columns}
+  \begin{column}{0.5\textwidth}
+     \[
+        \begin{aligned}
+           angdist &= 2\arcsin\left(\frac{d}{2a}\right) \\
+                   &\sim \frac{d}a\quad d<<a
+        \end{aligned}
+     \]
+  \end{column}
+  \begin{column}{0.5\textwidth}
+  \includegraphics[width=0.955\textwidth]{fig2.eps}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{Efficient solution of question \#2}
+\begin{itemize}
+  \item In~\cite{ESFC} we gave a closed formula to compute $angdist$.
+  \item The number of floating-point operations is:
+  \[
+     \begin{aligned}
+        &4\times\sin(\cdot),
+         4\times\cos(\cdot),
+         1\times\arccos(\cdot) \\
+        &1\times\sqrt{\cdot},
+         23\times(\cdot\ast\cdot),
+         13\times(\cdot\pm\cdot)
+     \end{aligned}
+  \]
+  \item It runs at:
+  \[
+     \begin{aligned}
+        \textrm{single precision:}\;& 1.24\cdot 10^7\;\textrm{calls per second} \\
+        \textrm{double precision:}\; & 4.79\cdot 10^6\;\textrm{calls per second}        
+     \end{aligned}
+  \]
+  on an Intel Core i5-7200U.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Flower constellations}
+A \textbf{2d lattice flower constellation}~\cite{LFC} has $N_{sat}=N_oN_{so}$
+satellites in $N_o\geq 1$ inertial orbits, each with $N_{so}\geq 1$
+satellites.
+The configuration depends on a phasing parameter $0\leq N_c<N_o$. The
+orbital elements of all satellites are the same except for $\Omega$
+and $M$.
+\begin{columns}
+  \begin{column}{0.4\textwidth}
+  \[
+    \begin{aligned}
+    &\begin{aligned}
+      \Omega_{i,j} &= \Omega_{ref} + 2\pi\cdot\frac{i}{N_o} \\
+       M_{i,j}     &= M_{ref} + 2\pi\cdot\frac{jN_o-iN_c}{N_{sat}}
+     \end{aligned} \\
+    &i=0,\ldots,N_o-1 \\
+    &j=0,\ldots,N_{so}-1
+    \end{aligned}
+  \]
+  \end{column}
+  \begin{column}{0.6\textwidth}
+    \includegraphics[width=\textwidth]{fig3.eps}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{Minimum angular distance for FCs}
+\begin{block}{Question \#3}
+Give a method to compute the minimum distance between {\em each pair} of
+satellites in a FC during and orbital period?
+\end{block}
+It can be done with only $\lfloor N_{sat}/2\rfloor$ calls to the minimum angular distance formula. \hfill Na\"ive: $N_{sat}(N_{sat}-1)/2$ calls.
+\begin{block}{Question \#4}
+For a each $N_{sat}=1,\ldots,k$ and a given orbit inclination, find
+the FC with the maximum minimum angular distance.
+\end{block}
+It can be done with only $3k^3/16$ calls to the formula.
+
+\hfill Na\"ive: $O(k^4)$ calls.
+\end{frame}
+
+\begin{frame}
+\frametitle{A database of the best FCs}
+\begin{itemize}
+\item We run our method for solving question \#4 using $90$ different
+values of the inclination ($incl=1^\circ,2^\circ,\ldots,90^\circ$)
+and tabulated the best FC for each $N_{sat}=1,2\ldots,10000$.
+\item We put the results in a spreadsheet with $90\times 4$ columns
+($N_o$, $N_{so}$, $N_c$ and $angdist$ for each inclination) and
+$10000$ rows (one for each number of satellites).
+\item Including an extra row on top with the column labels and an extra
+column at the left with the number of satellites, the file weighs
+$21.8$MB in csv format or $15.6$MB in ods format.
+\item It took about $19$ hours on a machine with a Tesla K20m (single
+precision).
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Plot of $angdist$ vs $N_{sat}$}
+\includegraphics[width=\textwidth]{fig4.eps}
+\end{frame}
+
+\begin{frame}
+\frametitle{Plot of $angdist$ vs $N_{sat}$ in log-log scale}
+\includegraphics[width=\textwidth]{fig5.eps}
+\end{frame}
+
+\begin{frame}
+\frametitle{The power law: $angdist\,[deg]=c\cdot N_{sat}^b$}
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$incl$ & $c$ & $b$ & $R^2$ \\
+\hline
+$10^\circ$ & 155.21 & -0.7321 & 0.9955 \\
+$20^\circ$ & 368.85 & -0.8129 & 0.9948 \\
+$30^\circ$ & 458.86 & -0.8295 & 0.9944 \\
+$40^\circ$ & 482.97 & -0.8329 & 0.9933 \\
+$50^\circ$ & 484.94 & -0.8360 & 0.9918 \\
+$60^\circ$ & 447.34 & -0.8338 & 0.9909 \\
+$70^\circ$ & 392.54 & -0.8317 & 0.9890 \\
+$80^\circ$ & 350.94 & -0.8419 & 0.9884 \\
+$90^\circ$ & 360.99 & -1.0004 & 0.9996
+\end{tabular}
+\end{center}
+Theory: $360\cdot N_{sat}^{-1} \leq angdist\,[deg] \leq \frac{720}{\pi}\cdot N_{sat}^{-0.5}$.
+\end{frame}
+
+%\begin{frame}
+%\frametitle{Relative trajectories without self-intersections}
+%\begin{block}{Question \#5}
+%Is there any pattern that explains the power law? Is it possible
+%to predict $a$ and $b$ given the inclination?
+%\end{block}
+%\centerline{Best FC with $incl=30^\circ$.}
+%
+%\medskip
+%
+%\begin{columns}
+%  \begin{column}{0.3333\textwidth}
+%  \includegraphics[width=\textwidth]{fc1.png}
+%  
+%  $N_{sat}=515,\ldots,636$
+%
+%  \centerline{$N_p/N_d=23/24$}
+%  \end{column}
+%  \begin{column}{0.3333\textwidth}
+%  \includegraphics[width=\textwidth]{fc2.png}
+%  
+%  $N_{sat}=637,\ldots,793$
+%
+%  \centerline{$N_p/N_d=24/25$}
+%  \end{column}
+%  \begin{column}{0.3333\textwidth}
+%  \includegraphics[width=\textwidth]{fc3.png}
+%  
+%  $N_{sat}=794,\ldots,990$
+%
+%  \centerline{$N_p/N_d=25/26$}
+%  \end{column}
+%\end{columns}
+%\end{frame}
+
+\begin{frame}
+\frametitle{Answer to question \#1}
+\begin{itemize}
+\item Assume that we want a minimum of 10km of separation between
+satellites and orbits at $incl=50^\circ$.
+\[
+  \Longrightarrow\frac{2000-650}{10}+1=136\;\text{spherical layers.}
+\]
+\item In the layer of radius $a$, we can put
+\[
+   N_{sat}\approx\left(\frac{10\cdot 180}{a\cdot\pi\cdot 484.94}\right)^{-1/0.8360}\approx 0.819\cdot a^{1.196}
+\]
+satellites.
+\item Summing over all layers:
+\[
+   \sum_{n=0}^{135} 0.819\cdot(6380+10\cdot n)^{1.196}
+   \approx 4960610\;\text{satellites.}
+\]
+\end{itemize}
+\end{frame}
+
+\end{document}
